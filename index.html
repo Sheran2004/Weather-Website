@@ -1,0 +1,189 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Weather Forecast - 7 Day Weather App</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div class="app">
+        <!-- Dynamic Weather Background -->
+        <div class="weather-background" id="weatherBackground">
+            <div class="rain-container" id="rainContainer"></div>
+            <div class="snow-container" id="snowContainer"></div>
+            <div class="clouds-container" id="cloudsContainer"></div>
+            <div class="stars-container" id="starsContainer"></div>
+            <div class="lightning-container" id="lightningContainer"></div>
+        </div>
+
+        <!-- Main Weather App -->
+        <div class="main-app" id="mainApp">
+            <!-- Header -->
+            <header class="app-header">
+                <div class="container">
+                    <div class="header-content">
+                        <h1 class="app-title">
+                            <span class="weather-icon">🌤️</span>
+                            WeatherForecast
+                        </h1>
+                    </div>
+                    <div class="search-container">
+                        <div class="search-box">
+                            <input type="text" class="form-control search-input" placeholder="Search for any city in the world..." id="searchInput" autocomplete="off">
+                            <button type="button" class="btn btn--primary search-btn" id="searchBtn">
+                                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                    <circle cx="11" cy="11" r="8"></circle>
+                                    <path d="m21 21-4.35-4.35"></path>
+                                </svg>
+                            </button>
+                        </div>
+                        <div class="search-suggestions" id="searchSuggestions"></div>
+                    </div>
+                </div>
+            </header>
+
+            <main class="main-content">
+                <div class="container">
+                    <!-- Loading State -->
+                    <div class="loading-state" id="loadingState">
+                        <div class="loading-spinner"></div>
+                        <p>Loading weather data...</p>
+                    </div>
+
+                    <!-- Error State -->
+                    <div class="error-state hidden" id="errorState">
+                        <div class="error-message">
+                            <h3>Oops! Something went wrong</h3>
+                            <p id="errorText">Failed to load weather data</p>
+                            <button type="button" class="btn btn--primary" onclick="location.reload()">Try Again</button>
+                        </div>
+                    </div>
+
+                    <!-- Weather Content -->
+                    <div class="weather-content hidden" id="weatherContent">
+                        <!-- Current Weather -->
+                        <section class="current-weather">
+                            <div class="current-weather-card">
+                                <div class="current-info">
+                                    <div class="location-info">
+                                        <h2 class="current-location" id="currentLocation">New York, NY</h2>
+                                        <p class="current-date" id="currentDate">Sunday, September 21, 2025</p>
+                                        <div class="location-actions">
+                                            <button type="button" class="favorite-btn" id="favoriteBtn" title="Add to favorites">
+                                                <svg class="heart-icon" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                                    <path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"></path>
+                                                </svg>
+                                            </button>
+                                            <button type="button" class="location-btn" id="locationBtn" title="Get current location">
+                                                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                                    <polygon points="3 11 22 2 13 21 11 13 3 11"></polygon>
+                                                </svg>
+                                            </button>
+                                        </div>
+                                    </div>
+                                    <div class="temperature-display">
+                                        <span class="current-temp" id="currentTemp">22</span>
+                                        <span class="temp-unit">°C</span>
+                                        <div class="temp-controls">
+                                            <button type="button" class="unit-toggle active" data-unit="celsius">°C</button>
+                                            <button type="button" class="unit-toggle" data-unit="fahrenheit">°F</button>
+                                        </div>
+                                    </div>
+                                </div>
+                                <div class="weather-info">
+                                    <div class="weather-main">
+                                        <div class="weather-icon-large" id="weatherIcon">🌤️</div>
+                                        <div class="weather-text">
+                                            <p class="weather-description" id="weatherDescription">Partly Cloudy</p>
+                                            <p class="feels-like" id="feelsLike">Feels like 25°C</p>
+                                        </div>
+                                    </div>
+                                </div>
+                                <div class="weather-details-grid">
+                                    <div class="detail-card">
+                                        <div class="detail-icon">💧</div>
+                                        <div class="detail-info">
+                                            <span class="detail-label">Humidity</span>
+                                            <span class="detail-value" id="humidity">65%</span>
+                                        </div>
+                                    </div>
+                                    <div class="detail-card">
+                                        <div class="detail-icon">💨</div>
+                                        <div class="detail-info">
+                                            <span class="detail-label">Wind Speed</span>
+                                            <span class="detail-value" id="windSpeed">12 km/h</span>
+                                        </div>
+                                    </div>
+                                    <div class="detail-card">
+                                        <div class="detail-icon">🌅</div>
+                                        <div class="detail-info">
+                                            <span class="detail-label">Sunrise</span>
+                                            <span class="detail-value" id="sunrise">6:30 AM</span>
+                                        </div>
+                                    </div>
+                                    <div class="detail-card">
+                                        <div class="detail-icon">🌇</div>
+                                        <div class="detail-info">
+                                            <span class="detail-label">Sunset</span>
+                                            <span class="detail-value" id="sunset">7:45 PM</span>
+                                        </div>
+                                    </div>
+                                    <div class="detail-card">
+                                        <div class="detail-icon">☀️</div>
+                                        <div class="detail-info">
+                                            <span class="detail-label">UV Index</span>
+                                            <span class="detail-value" id="uvIndex">3</span>
+                                        </div>
+                                    </div>
+                                    <div class="detail-card">
+                                        <div class="detail-icon">🌡️</div>
+                                        <div class="detail-info">
+                                            <span class="detail-label">Pressure</span>
+                                            <span class="detail-value" id="pressure">1013 hPa</span>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </section>
+
+                        <!-- 7-Day Forecast -->
+                        <section class="forecast-section">
+                            <h3 class="section-title">7-Day Forecast</h3>
+                            <div class="forecast-grid" id="forecastGrid">
+                                <!-- Dynamic forecast cards will be inserted here -->
+                            </div>
+                        </section>
+
+                        <!-- Hourly Forecast -->
+                        <section class="hourly-section">
+                            <h3 class="section-title">Today's Hourly Forecast</h3>
+                            <div class="hourly-container">
+                                <div class="hourly-scroll" id="hourlyForecast">
+                                    <!-- Dynamic hourly forecast will be inserted here -->
+                                </div>
+                            </div>
+                        </section>
+
+                        <!-- Favorites -->
+                        <section class="favorites-section">
+                            <h3 class="section-title">Favorite Cities</h3>
+                            <div class="favorites-grid" id="favoritesGrid">
+                                <div class="no-favorites" id="noFavorites">
+                                    <div class="no-favorites-content">
+                                        <span class="no-favorites-icon">❤️</span>
+                                        <p>No favorite cities added yet</p>
+                                        <p class="no-favorites-hint">Search for a city and click the heart icon to add it to your favorites!</p>
+                                    </div>
+                                </div>
+                            </div>
+                        </section>
+                    </div>
+                </div>
+            </main>
+        </div>
+    </div>
+
+    <script src="app.js"></script>
+</body>
+</html>
